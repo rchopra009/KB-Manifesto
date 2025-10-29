@@ -3,923 +3,314 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kinetic Blume Manifesto 2025</title>
+    <title>Kinetic Blume Manifesto — 2025 Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
         :root {
-            --primary-navy: #1a3a4a;
-            --primary-orange: #ff6633;
-            --accent-orange: #ff8555;
-            --light-orange: #ffede8;
-            --dark-bg: #0f1e26;
-            --text-light: #f5f5f5;
-            --text-gray: #b0c4d1;
-            --gradient-start: #ff6633;
-            --gradient-end: #ff9966;
+            --primary-dark: #1A2E35; /* Dark blue from logo */
+            --secondary-orange: #E87A4F; /* Orange from logo */
+            --light-text: #E0E7FF; /* Off-white for readability */
+            --subtle-gray: #718096; /* Gray for subtle text */
+            --bg-dark-deep: #0C151B; /* Even darker background */
+            --border-color: #3B4A5C; /* Darker border */
         }
-
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            color: var(--text-light);
-            background: var(--dark-bg);
-            line-height: 1.7;
-            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark-deep);
+            color: var(--light-text);
+            scroll-behavior: smooth;
         }
-
-        /* Animated Background */
-        .animated-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            background: linear-gradient(135deg, var(--dark-bg) 0%, #1a3a4a 100%);
+        h1, h2, h3, h4, .playfair {
+            font-family: 'Playfair Display', serif;
         }
-
-        .animated-bg::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 20% 50%, rgba(255, 102, 51, 0.08) 0%, transparent 50%),
-                        radial-gradient(circle at 80% 80%, rgba(255, 102, 51, 0.06) 0%, transparent 50%);
-            animation: pulse 15s ease-in-out infinite;
+        .header-gradient {
+            background-image: linear-gradient(to right, var(--light-text), var(--secondary-orange));
         }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
+        .text-gradient-orange {
+            background-image: linear-gradient(to right, var(--secondary-orange), #FFDAB9);
         }
-
-        /* Circuit Pattern Overlay */
-        .circuit-pattern {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            opacity: 0.03;
-            background-image: 
-                linear-gradient(90deg, var(--primary-orange) 1px, transparent 1px),
-                linear-gradient(180deg, var(--primary-orange) 1px, transparent 1px);
-            background-size: 50px 50px;
+        .border-gradient-orange {
+            border-image: linear-gradient(to right, var(--secondary-orange), #FFDAB9) 1;
         }
-
-        /* Header */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: rgba(15, 30, 38, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255, 102, 51, 0.2);
-            padding: 1.5rem 0;
+        .kinetic-bg-pattern {
+            background-image: radial-gradient(circle at 10% 20%, #1a2e3533 0%, #1a2e3500 50%),
+                              radial-gradient(circle at 90% 80%, #e87a4f33 0%, #e87a4f00 50%);
+            background-size: 800px 800px;
         }
-
-        .header-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+        .section-header-line {
+            background-color: var(--secondary-orange);
         }
-
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
+        .shadow-glow-orange {
+            box-shadow: 0 0 15px rgba(232, 122, 79, 0.4);
         }
-
-        .logo {
-            width: 180px;
-            height: auto;
+        .icon-bounce {
+            animation: bounce 1s infinite alternate;
         }
-
-        nav {
-            display: flex;
-            gap: 2rem;
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-5px); }
         }
-
-        nav a {
-            color: var(--text-gray);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-            font-size: 0.95rem;
+        .table-custom th, .table-custom td {
+            padding: 1.25rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
         }
-
-        nav a:hover {
-            color: var(--primary-orange);
+        .table-custom th {
+            font-weight: 600;
+            color: var(--subtle-gray);
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            letter-spacing: 0.05em;
         }
-
-        /* Hero Section */
-        .hero {
-            padding: 8rem 2rem 6rem;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
+        .table-custom tr:last-child td {
+            border-bottom: none;
         }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 800px;
-            height: 800px;
-            background: radial-gradient(circle, rgba(255, 102, 51, 0.15) 0%, transparent 70%);
-            animation: heroGlow 8s ease-in-out infinite;
-        }
-
-        @keyframes heroGlow {
-            0%, 100% { transform: translate(-50%, -50%) scale(1); }
-            50% { transform: translate(-50%, -50%) scale(1.1); }
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .rocket-icon {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-            display: inline-block;
-            animation: float 3s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-        }
-
-        h1 {
-            font-size: 3.5rem;
-            font-weight: 800;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(135deg, var(--text-light) 0%, var(--primary-orange) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            line-height: 1.2;
-        }
-
-        .hero-subtitle {
-            font-size: 1.5rem;
-            color: var(--text-gray);
-            margin-bottom: 3rem;
-            font-weight: 300;
-        }
-
-        /* Container */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        /* Section Styles */
-        section {
-            padding: 5rem 2rem;
-            position: relative;
-        }
-
-        .section-number {
-            display: inline-block;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-            color: white;
-            font-size: 1.5rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 10px 30px rgba(255, 102, 51, 0.3);
-        }
-
-        h2 {
-            font-size: 2.5rem;
-            margin-bottom: 2rem;
-            color: var(--text-light);
-            position: relative;
-            display: inline-block;
-        }
-
-        h2::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, var(--primary-orange), transparent);
-        }
-
-        h3 {
-            font-size: 1.8rem;
-            margin: 2.5rem 0 1rem;
-            color: var(--primary-orange);
-        }
-
-        p {
-            color: var(--text-gray);
-            margin-bottom: 1.5rem;
-            font-size: 1.1rem;
-        }
-
-        /* Card Styles */
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin: 3rem 0;
-        }
-
         .card {
-            background: rgba(26, 58, 74, 0.3);
-            border: 1px solid rgba(255, 102, 51, 0.2);
-            border-radius: 16px;
-            padding: 2.5rem;
+            background-color: var(--primary-dark);
+            border: 1px solid var(--border-color);
             transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
         }
-
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, rgba(255, 102, 51, 0.1) 0%, transparent 100%);
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
         .card:hover {
             transform: translateY(-5px);
-            border-color: var(--primary-orange);
-            box-shadow: 0 20px 40px rgba(255, 102, 51, 0.2);
-        }
-
-        .card:hover::before {
-            opacity: 1;
-        }
-
-        .card h3 {
-            margin-top: 0;
-            font-size: 1.5rem;
-        }
-
-        /* Flywheel Steps */
-        .flywheel-steps {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin: 3rem 0;
-        }
-
-        .step {
-            position: relative;
-            padding-left: 3rem;
-        }
-
-        .step::before {
-            content: '→';
-            position: absolute;
-            left: 0;
-            top: 0;
-            font-size: 2rem;
-            color: var(--primary-orange);
-            font-weight: bold;
-        }
-
-        .step h4 {
-            color: var(--primary-orange);
-            margin-bottom: 0.5rem;
-            font-size: 1.2rem;
-        }
-
-        /* Keystone Section */
-        .keystone-section {
-            background: linear-gradient(135deg, rgba(26, 58, 74, 0.5) 0%, rgba(255, 102, 51, 0.1) 100%);
-            border-radius: 24px;
-            padding: 4rem;
-            margin: 3rem 0;
-            border: 2px solid rgba(255, 102, 51, 0.3);
-        }
-
-        .keystone-section h2 {
-            color: var(--primary-orange);
-        }
-
-        /* Stats */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            margin: 3rem 0;
-        }
-
-        .stat {
-            text-align: center;
-            padding: 2rem;
-            background: rgba(26, 58, 74, 0.3);
-            border-radius: 16px;
-            border: 1px solid rgba(255, 102, 51, 0.2);
-        }
-
-        .stat-number {
-            font-size: 3rem;
-            font-weight: 800;
-            color: var(--primary-orange);
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-label {
-            color: var(--text-gray);
-            font-size: 1rem;
-        }
-
-        /* Table */
-        .roadmap-table {
-            width: 100%;
-            margin: 3rem 0;
-            border-collapse: separate;
-            border-spacing: 0;
-            overflow: hidden;
-            border-radius: 16px;
-        }
-
-        .roadmap-table th,
-        .roadmap-table td {
-            padding: 1.5rem;
-            text-align: left;
-            border-bottom: 1px solid rgba(255, 102, 51, 0.2);
-        }
-
-        .roadmap-table th {
-            background: linear-gradient(135deg, var(--primary-navy), rgba(255, 102, 51, 0.2));
-            color: var(--text-light);
-            font-weight: 600;
-            font-size: 1.1rem;
-        }
-
-        .roadmap-table tr {
-            background: rgba(26, 58, 74, 0.3);
-            transition: all 0.3s;
-        }
-
-        .roadmap-table tr:hover {
-            background: rgba(255, 102, 51, 0.1);
-        }
-
-        /* List Styles */
-        ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        ul li {
-            padding: 0.75rem 0 0.75rem 2rem;
-            position: relative;
-            color: var(--text-gray);
-            font-size: 1.1rem;
-        }
-
-        ul li::before {
-            content: '▸';
-            position: absolute;
-            left: 0;
-            color: var(--primary-orange);
-            font-size: 1.5rem;
-        }
-
-        /* Quote Box */
-        .quote-box {
-            background: linear-gradient(135deg, rgba(255, 102, 51, 0.15) 0%, rgba(26, 58, 74, 0.3) 100%);
-            border-left: 4px solid var(--primary-orange);
-            padding: 3rem;
-            margin: 4rem 0;
-            border-radius: 12px;
-            font-size: 1.8rem;
-            font-weight: 300;
-            font-style: italic;
-            text-align: center;
-            color: var(--text-light);
-        }
-
-        /* Team Section */
-        .team-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin: 3rem 0;
-        }
-
-        .team-member {
-            background: rgba(26, 58, 74, 0.3);
-            border: 1px solid rgba(255, 102, 51, 0.2);
-            border-radius: 16px;
-            padding: 2.5rem;
-            text-align: center;
-        }
-
-        .team-member h4 {
-            color: var(--primary-orange);
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-        }
-
-        /* Footer */
-        footer {
-            background: rgba(15, 30, 38, 0.95);
-            border-top: 1px solid rgba(255, 102, 51, 0.2);
-            padding: 3rem 2rem;
-            text-align: center;
-            margin-top: 5rem;
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .footer-logo {
-            width: 150px;
-            margin-bottom: 1.5rem;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2.5rem;
-            }
-
-            .hero-subtitle {
-                font-size: 1.2rem;
-            }
-
-            h2 {
-                font-size: 2rem;
-            }
-
-            section {
-                padding: 3rem 1rem;
-            }
-
-            .keystone-section {
-                padding: 2rem;
-            }
-
-            .roadmap-table {
-                font-size: 0.9rem;
-            }
-
-            .roadmap-table th,
-            .roadmap-table td {
-                padding: 1rem;
-            }
-
-            nav {
-                display: none;
-            }
-        }
-
-        /* Scroll Animation */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Highlight Box */
-        .highlight-box {
-            background: linear-gradient(135deg, rgba(255, 102, 51, 0.2) 0%, rgba(26, 58, 74, 0.4) 100%);
-            border: 2px solid var(--primary-orange);
-            border-radius: 16px;
-            padding: 2rem;
-            margin: 2rem 0;
-        }
-
-        .highlight-box strong {
-            color: var(--primary-orange);
-        }
-
-        /* Metrics Grid */
-        .metrics-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-            margin: 3rem 0;
-        }
-
-        .metric-item {
-            background: rgba(26, 58, 74, 0.3);
-            border-left: 4px solid var(--primary-orange);
-            padding: 1.5rem;
-            border-radius: 8px;
-        }
-
-        .metric-item strong {
-            color: var(--primary-orange);
-            font-size: 1.2rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
         }
     </style>
 </head>
-<body>
-    <div class="animated-bg"></div>
-    <div class="circuit-pattern"></div>
+<body class="selection:bg-orange-500 selection:text-white">
 
-    <!-- Header -->
-    <header>
-        <div class="header-content">
-            <div class="logo-container">
-                <img src="https://page.gensparksite.com/v1/base64_upload/b740c3561bbe7634b2af7145fabd10f0" alt="Kinetic Blume Logo" class="logo">
-            </div>
-            <nav>
-                <a href="#purpose">Purpose</a>
-                <a href="#model">Model</a>
-                <a href="#keystone">Keystone</a>
-                <a href="#roadmap">Roadmap</a>
-                <a href="#team">Team</a>
-            </nav>
-        </div>
-    </header>
+    <div class="max-w-5xl mx-auto p-6 md:p-10 lg:p-12 kinetic-bg-pattern">
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <div class="rocket-icon">🚀</div>
-            <h1>Kinetic Blume Manifesto</h1>
-            <p class="hero-subtitle">The AI-Native Venture Lab Building What Comes Next</p>
-            <div class="highlight-box">
-                <p style="font-size: 1.3rem; margin: 0;"><strong>Turning deep domain expertise into AI-native companies with speed, defensibility, and scale.</strong></p>
+        <!-- HEADER --><header class="text-center mb-20 pt-8">
+            <div class="flex items-center justify-center space-x-4 mb-6">
+                <img src="https://i.imgur.com/rW3a72p.png" alt="Kinetic Blume Logo" class="h-16 md:h-20 w-auto animate-pulse" /> 
             </div>
-        </div>
-    </section>
+            <h1 class="text-6xl md:text-7xl font-black mb-6 playfair leading-tight bg-clip-text text-transparent header-gradient">
+                The AI-Native Venture Lab Building What Comes Next
+            </h1>
+            <h2 class="text-2xl md:text-3xl text-gray-400 font-light max-w-3xl mx-auto border-t border-b border-gray-700 py-6 mt-8">
+                Turning deep domain expertise into <span class="font-bold text-orange-400">AI-native companies</span> with speed, defensibility, and scale.
+            </h2>
+        </header>
 
-    <!-- Purpose Section -->
-    <section id="purpose" class="fade-in">
-        <div class="container">
-            <div class="section-number">1</div>
-            <h2>Our Purpose</h2>
-            <p style="font-size: 1.2rem;">Kinetic Blume exists to redefine how industries are rebuilt in the AI era.</p>
-            <p>We partner with seasoned domain experts—operators with decades of insight but limited access to modern startup infrastructure—and empower them to build enduring, AI-native companies.</p>
-            
-            <div class="cards-grid">
-                <div class="card">
-                    <h3>India-First Focus</h3>
-                    <p>We start with sectors that are large, fragmented, and trust-deficient—such as real estate, fintech, pharmaceuticals, and healthcare.</p>
-                </div>
-                <div class="card">
-                    <h3>Strategic Partnerships</h3>
-                    <p>Working directly with government agencies and digital-public-infrastructure systems to build verified data pipelines.</p>
-                </div>
-                <div class="card">
-                    <h3>AI Compounding</h3>
-                    <p>Each venture becomes a node in a compounding AI organism, where shared data, trust rails, and insights flow across sectors.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+        <!-- MANIFESTO CONTENT --><main class="space-y-20">
 
-    <!-- Model Section -->
-    <section id="model" class="fade-in">
-        <div class="container">
-            <div class="section-number">2</div>
-            <h2>The Kinetic Model</h2>
-            <p style="font-size: 1.2rem;">Kinetic Blume isn't a fund or incubator.<br>It's a <strong style="color: var(--primary-orange);">company-of-companies powered by shared AI infrastructure.</strong></p>
-            
-            <h3>The Flywheel</h3>
-            <div class="flywheel-steps">
-                <div class="step">
-                    <h4>Step 1</h4>
-                    <p>Identify latent expertise among credible operators.</p>
-                </div>
-                <div class="step">
-                    <h4>Step 2</h4>
-                    <p>Fuse it with Kinetic's AI, product, and design core.</p>
-                </div>
-                <div class="step">
-                    <h4>Step 3</h4>
-                    <p>Go from zero to one — concept to v0 prototype — within 8–10 weeks.</p>
-                </div>
-                <div class="step">
-                    <h4>Step 4</h4>
-                    <p>Scale deliberately through validation, traction, and data compounding.</p>
-                </div>
-            </div>
-            
-            <div class="highlight-box">
-                <p style="margin: 0;"><strong>Each new launch strengthens the last</strong>—creating the AI-compounding loop that defines the Kinetic system.</p>
-            </div>
-        </div>
-    </section>
+            <!-- Reusable Section Header Component --><script>
+                const renderSectionHeader = (iconName, title, number) => {
+                    return `
+                        <div class="flex items-center space-x-5 mb-5 mt-16 group">
+                            <span class="text-4xl font-extrabold text-orange-400 leading-none">${number}</span>
+                            <i data-lucide="${iconName}" class="w-10 h-10 text-orange-500 group-hover:scale-110 group-hover:text-white transition-transform duration-300 icon-bounce"></i>
+                            <h3 class="text-4xl font-extrabold text-light-text playfair tracking-wide group-hover:text-orange-300 transition-colors duration-300">${title}</h3>
+                        </div>
+                        <div class="h-1 section-header-line w-24 rounded-full mb-8 transform group-hover:w-36 transition-all duration-300"></div>
+                    `;
+                };
+            </script>
 
-    <!-- Keystone Section -->
-    <section id="keystone" class="fade-in">
-        <div class="container">
-            <div class="keystone-section">
-                <div class="section-number">3</div>
-                <h2>Proof Point: Keystone</h2>
-                <p style="font-size: 1.2rem;">Keystone is Kinetic Blume's first live venture—a unified, AI-native platform for India's deeply fragmented real-estate ecosystem.</p>
-                
-                <h3>The Problem</h3>
-                <div class="stats-grid">
-                    <div class="stat">
-                        <div class="stat-number">₹22L Cr</div>
-                        <div class="stat-label">Market Size</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-number">Millions</div>
-                        <div class="stat-label">Small Brokers</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-number">Zero</div>
-                        <div class="stat-label">Single Interface</div>
-                    </div>
-                </div>
-                <p>India's ₹22 lakh crore real-estate market is split across millions of small brokers, regional portals, and offline networks. Data is inconsistent, verification is manual, and transactions lack transparency. There's no single interface that bridges customers, developers, and agencies through verified, live data.</p>
-                
-                <h3>The Solution</h3>
-                <p>Keystone rebuilds the value chain with AI and trust at its core:</p>
-                <ul>
-                    <li>Integrates RERA, land registries, and municipal records into a single verified data layer.</li>
-                    <li>Guides users through intuitive, stage-based workflows—from Smart Brief → Discovery → Deal Room → Closure.</li>
-                    <li>Uses AI briefing assistants and multi-agent smart contracts to reduce friction and increase trust.</li>
-                    <li>Offers a dual interface: Customer App and Agency Console, connected through real-time data sync.</li>
+            <!-- 1. Our Purpose --><section id="purpose" class="card p-8 rounded-2xl shadow-xl shadow-bg-dark-deep/50">
+                <script>document.write(renderSectionHeader('target', 'Our Purpose', '1'));</script>
+                <p class="text-lg leading-relaxed mb-6 text-gray-300">
+                    Kinetic Blume exists to redefine how industries are rebuilt in the <span class="text-orange-400 font-medium">AI era</span>.
+                </p>
+                <ul class="list-disc pl-8 space-y-4 text-lg text-gray-300">
+                    <li>We partner with seasoned **domain experts**—operators with decades of insight but limited access to modern startup infrastructure—and empower them to build enduring, **AI-native companies**.</li>
+                    <li>We start **India-first**, focusing on sectors that are large, fragmented, and trust-deficient—such as real estate, fintech, pharmaceuticals, and healthcare—and work directly with government agencies and digital-public-infrastructure systems.</li>
+                    <li>Each venture becomes a node in a compounding **AI organism**, where shared data, trust rails, and insights flow across sectors—making every new company faster, smarter, and more defensible.</li>
                 </ul>
+            </section>
+
+            <!-- 2. The Kinetic Model --><section id="model" class="card p-8 rounded-2xl shadow-xl shadow-bg-dark-deep/50">
+                <script>document.write(renderSectionHeader('atom', 'The Kinetic Model', '2'));</script>
+                <p class="text-lg leading-relaxed mb-8 text-gray-300">
+                    Kinetic Blume isn’t a fund or incubator. It’s a **company-of-companies** powered by shared AI infrastructure.
+                </p>
+
+                <div class="bg-primary-dark p-6 rounded-xl border border-border-color shadow-inner">
+                    <h4 class="text-2xl font-bold text-orange-300 mb-4 playfair">The Flywheel</h4>
+                    <ol class="list-decimal pl-8 space-y-3 text-lg text-gray-300">
+                        <li>Identify latent expertise among credible operators.</li>
+                        <li>Fuse it with Kinetic’s AI, product, and design core.</li>
+                        <li>Go from zero to one — from concept to <span class="font-semibold text-orange-400">v0 prototype</span> — within 8–10 weeks.</li>
+                        <li>From there, scale deliberately through validation, traction, and data compounding.</li>
+                    </ol>
+                    <p class="mt-6 text-base italic text-gray-400 border-t border-border-color pt-4">
+                        Each new launch strengthens the last—creating the AI-compounding loop that defines the Kinetic system.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 3. Proof Point: Keystone --><section id="keystone" class="card p-8 rounded-2xl shadow-xl shadow-bg-dark-deep/50">
+                <script>document.write(renderSectionHeader('building', 'Proof Point: Keystone', '3'));</script>
+
+                <p class="text-lg leading-relaxed mb-8 text-gray-300">
+                    Keystone is Kinetic Blume’s first live venture—a unified, <span class="font-bold text-orange-400">AI-native platform</span> for India’s deeply fragmented real-estate ecosystem.
+                </p>
+
+                <h4 class="text-2xl font-semibold text-white mb-3 playfair">The Problem</h4>
+                <p class="text-lg mb-6 bg-red-900/30 p-4 rounded-xl border-l-4 border-red-500 text-gray-200">
+                    India’s ₹22 lakh crore real-estate market is split across millions of small brokers, regional portals, and offline networks. Data is inconsistent, verification is manual, and transactions lack transparency. There’s no single interface that bridges customers, developers, and agencies through verified, live data.
+                </p>
+
+                <h4 class="text-2xl font-semibold text-white mb-3 mt-8 playfair">The Solution</h4>
+                <div class="space-y-4 text-lg text-gray-300">
+                    <p>Keystone rebuilds the value chain with AI and **trust** at its core:</p>
+                    <ul class="list-disc pl-8 space-y-2">
+                        <li>Integrates RERA, land registries, and municipal records into a single <span class="font-semibold text-orange-300">verified data layer</span>.</li>
+                        <li>Guides users through intuitive, stage-based workflows—from Smart Brief → Discovery → Deal Room → Closure.</li>
+                        <li>Uses AI briefing assistants and multi-agent smart contracts to reduce friction and increase trust.</li>
+                        <li>Offers a dual interface: Customer App and Agency Console, connected through real-time data sync.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-blue-900/20 p-5 rounded-xl mt-10 border border-blue-700 shadow-glow-orange">
+                    <h5 class="text-xl font-bold text-blue-300 mb-3 playfair">The Analogy</h5>
+                    <p class="text-lg text-gray-300 italic">
+                        Think of Keystone as a blend of Bayut’s cross-segment depth (UAE), Zillow’s consumer trust and UX (US), and Square Yards’ service ecosystem (India)—but rebuilt as an <span class="font-semibold text-orange-300">AI-native platform from day one</span>.
+                    </p>
+                </div>
+
+                <h4 class="text-2xl font-semibold text-white mb-3 mt-8 playfair">The Road Ahead</h4>
+                <p class="text-lg text-gray-300">
+                    Keystone’s <span class="font-bold text-orange-400">Minimum Lovable Product (MLP)</span> is slated for release by the end of 2025 — a live, working showcase of what an AI-native platform built on verified data and intuitive workflows can achieve. It marks not just our first product launch, but the activation of the entire Kinetic Blume model.
+                </p>
+            </section>
+
+            <!-- 4. Strategic Foundations --><section id="strategy" class="card p-8 rounded-2xl shadow-xl shadow-bg-dark-deep/50">
+                <script>document.write(renderSectionHeader('shield-half', 'Strategic Foundations', '4'));</script>
+
+                <div class="space-y-6 text-lg text-gray-300">
+                    <p><strong>Defensibility — Owning data and distribution rails.</strong> Kinetic Blume builds direct partnerships with regulators and public systems, creating verified data pipelines that competitors can’t replicate.</p>
+                    <p><strong>Data Compounding — Every venture enriches the shared AI layer.</strong> Cross-venture learning means new products launch with pre-trained intelligence from previous industries.</p>
+                    <p><strong>Human-Centric Design — We build MLPs, not MVPs.</strong> Each product moves from concept to <span class="font-bold text-orange-400">Minimum Lovable Product</span> — not just viable, but intuitive, delightful, and trusted from day one.</p>
+                    <p><strong>Execution & Speed — Disciplined velocity.</strong> Each venture is built in 8–10 weeks on shared legal, data, and design scaffolding, allowing repeatable scale without sacrificing craft.</p>
+                </div>
+
+                <!-- 4.5. The AI Supercycle Advantage --><div class="mt-10 pt-6 border-t border-border-color">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <span class="text-3xl font-extrabold text-orange-400 leading-none">4.5</span>
+                        <i data-lucide="zap" class="w-8 h-8 text-yellow-400 animate-pulse"></i>
+                        <h4 class="text-2xl font-bold text-white playfair">The AI Supercycle Advantage</h4>
+                    </div>
+                    <p class="text-lg text-gray-300 leading-relaxed">
+                        While traditional companies are still reeling—holding offsites to “figure out AI”—Kinetic Blume was <span class="font-bold text-orange-400">born in it</span>. We move at equal or greater speed than the AI supercycle itself, building companies that are AI-native from day one, not retrofitted later. This strategy lets us piggyback where scale already exists, create new markets where none existed, and take market share from entrenched players who are too slow to adapt.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 5. Structural Advantage --><section id="structural" class="card p-8 rounded-2xl shadow-xl shadow-bg-dark-deep/50">
+                <script>document.write(renderSectionHeader('pyramid', 'Structural Advantage', '5'));</script>
+                <p class="text-lg leading-relaxed mb-8 text-gray-300">
+                    The next decade belongs to AI-native builders who own their data and distribution. Kinetic Blume integrates <span class="font-extrabold text-orange-400">Distribution × Data × Design</span> into one system:
+                </p>
+                <ul class="list-disc pl-8 space-y-4 text-lg text-gray-300">
+                    <li><span class="font-bold text-orange-300">Distribution:</span> India’s high-growth markets offer instant scale and untapped digital depth.</li>
+                    <li><span class="font-bold text-orange-300">Data:</span> Regulatory partnerships create exclusive, defensible data flows per industry.</li>
+                    <li><span class="font-bold text-orange-300">Design:</span> Product, design, and engineering merge into one AI-native creative discipline—craft at machine speed.</li>
+                </ul>
+                <p class="mt-8 text-xl italic text-orange-400 font-semibold text-center leading-relaxed">
+                    Kinetic Blume isn’t building startups. It’s building the civilization stack for AI-native industries.
+                </p>
+            </section>
+
+            <!-- 6. Team & Culture --><section id="team" class="card p-8 rounded-2xl shadow-xl shadow-bg-dark-deep/50">
+                <script>document.write(renderSectionHeader('users', 'Team & Culture', '6'));</script>
                 
-                <h3>The Analogy</h3>
-                <div class="highlight-box">
-                    <p>Think of Keystone as a blend of <strong>Bayut's cross-segment depth (UAE)</strong>, <strong>Zillow's consumer trust and UX (US)</strong>, and <strong>Square Yards' service ecosystem (India)</strong>—but rebuilt as an <strong style="color: var(--primary-orange);">AI-native platform from day one</strong>.</p>
-                </div>
+                <h4 class="text-2xl font-semibold text-white mb-4 playfair">Founding Team</h4>
+                <ul class="list-disc pl-8 space-y-3 text-lg text-gray-300 mb-8">
+                    <li><span class="font-bold text-orange-300">Rohit Chopra</span> — Silicon Valley entrepreneur bringing AI, product, and venture execution discipline.</li>
+                    <li><span class="font-bold text-orange-300">Hitesh Sahni</span> — Established Indian operator with deep networks and multi-sector operating scale.</li>
+                </ul>
+
+                <h4 class="text-2xl font-semibold text-white mb-4 playfair">Talent Model</h4>
+                <ul class="list-disc pl-8 space-y-3 text-lg text-gray-300">
+                    <li>No silos: every builder fuses product × design × engineering.</li>
+                    <li>Works at 5–10× velocity through AI tooling and automation.</li>
+                    <li>Lohith exemplifies this ethos—building Keystone’s full stack cross-functionally.</li>
+                </ul>
+            </section>
+
+            <!-- 7. Roadmap & Market Scale --><section id="roadmap" class="card p-8 rounded-2xl shadow-xl shadow-bg-dark-deep/50">
+                <script>document.write(renderSectionHeader('map', 'Roadmap & Market Scale', '7'));</script>
                 
-                <h3>The Road Ahead</h3>
-                <p style="font-size: 1.15rem;">Keystone's <strong style="color: var(--primary-orange);">Minimum Lovable Product (MLP)</strong> is slated for release by the <strong>end of 2025</strong> — a live, working showcase of what an AI-native platform built on verified data and intuitive workflows can achieve.</p>
-            </div>
-        </div>
-    </section>
+                <div class="overflow-x-auto">
+                    <table class="w-full table-auto table-custom border-collapse rounded-xl overflow-hidden">
+                        <thead class="bg-primary-dark/50">
+                            <tr>
+                                <th class="rounded-tl-xl">Phase</th>
+                                <th>Year</th>
+                                <th>Focus</th>
+                                <th class="rounded-tr-xl">Market Size & Opportunity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="hover:bg-primary-dark/70 transition-colors duration-200">
+                                <td class="font-bold text-orange-400">I — Keystone</td>
+                                <td>2025</td>
+                                <td>AI-native real-estate platform integrating RERA & registry data.</td>
+                                <td>₹ 22 lakh crore market; fragmented and opaque; 6.3 % annual growth.</td>
+                            </tr>
+                            <tr class="hover:bg-primary-dark/70 transition-colors duration-200">
+                                <td>II — Fintech + Pharma + Healthcare</td>
+                                <td>2026</td>
+                                <td>Launch two parallel ventures leveraging Kinetic’s data and trust infrastructure.</td>
+                                <td>Fintech: $44 B market, rapid UPI + AI credit growth. Pharma: $55 B by 2025. Healthcare: >$372 B by 2030.</td>
+                            </tr>
+                            <tr class="hover:bg-primary-dark/70 transition-colors duration-200">
+                                <td>III — Regional Replication</td>
+                                <td>2027–2028</td>
+                                <td>Expand into SE Asia & MENA using India’s regulatory trust playbook.</td>
+                                <td>Access to emerging markets with shared structural challenges.</td>
+                            </tr>
+                            <tr class="hover:bg-primary-dark/70 transition-colors duration-200">
+                                <td class="rounded-bl-xl">IV — Global Scale</td>
+                                <td>2030</td>
+                                <td>Operate as a multi-industry, data-compounding AI organism.</td>
+                                <td class="rounded-br-xl">Portfolio of AI-native companies spanning critical industries worldwide.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
 
-    <!-- Strategic Foundations -->
-    <section id="strategy" class="fade-in">
-        <div class="container">
-            <div class="section-number">4</div>
-            <h2>Strategic Foundations</h2>
-            
-            <div class="cards-grid">
-                <div class="card">
-                    <h3>Defensibility</h3>
-                    <p><strong>Owning data and distribution rails.</strong> We build direct partnerships with regulators and public systems, creating verified data pipelines that competitors can't replicate.</p>
+            <!-- 8. Metrics That Matter --><section id="metrics" class="card p-8 rounded-2xl shadow-xl shadow-bg-dark-deep/50">
+                <script>document.write(renderSectionHeader('gauge', 'Metrics That Matter', '8'));</script>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-lg text-gray-300">
+                    <div class="p-4 bg-primary-dark/70 rounded-md border border-border-color"><span class="font-bold text-orange-300">Speed:</span> Concept → MLP < 10 weeks.</div>
+                    <div class="p-4 bg-primary-dark/70 rounded-md border border-border-color"><span class="font-bold text-orange-300">Data Advantage:</span> Proprietary, cross-linked across ventures.</div>
+                    <div class="p-4 bg-primary-dark/70 rounded-md border border-border-color"><span class="font-bold text-orange-300">Moat Depth:</span> Regulator + trust partnerships.</div>
+                    <div class="p-4 bg-primary-dark/70 rounded-md border border-border-color"><span class="font-bold text-orange-300">Stickiness:</span> High NPS + repeat engagement.</div>
+                    <div class="p-4 bg-primary-dark/70 rounded-md border border-border-color md:col-span-2"><span class="font-bold text-orange-300">Portfolio Scale:</span> # of ventures × compounding data value.</div>
                 </div>
-                <div class="card">
-                    <h3>Data Compounding</h3>
-                    <p><strong>Every venture enriches the shared AI layer.</strong> Cross-venture learning means new products launch with pre-trained intelligence from previous industries.</p>
-                </div>
-                <div class="card">
-                    <h3>Human-Centric Design</h3>
-                    <p><strong>We build MLPs, not MVPs.</strong> Each product moves from concept to Minimum Lovable Product — not just viable, but intuitive, delightful, and trusted from day one.</p>
-                </div>
-                <div class="card">
-                    <h3>Execution & Speed</h3>
-                    <p><strong>Disciplined velocity.</strong> Each venture is built in 8–10 weeks on shared legal, data, and design scaffolding, allowing repeatable scale without sacrificing craft.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+            </section>
 
-    <!-- AI Supercycle -->
-    <section class="fade-in">
-        <div class="container">
-            <div class="section-number">4.5</div>
-            <h2>The AI Supercycle Advantage</h2>
-            <p style="font-size: 1.15rem;">While traditional companies are still reeling—holding offsites to "figure out AI"—<strong style="color: var(--primary-orange);">Kinetic Blume was born in it.</strong></p>
-            
-            <div class="highlight-box">
-                <p>We move at equal or greater speed than the AI supercycle itself, building companies that are <strong>AI-native from day one</strong>, not retrofitted later.</p>
-            </div>
-            
-            <p>We pair this technical velocity with deep domain expertise and strategic collaborations with partners who already command large distribution. This lets us:</p>
-            <ul>
-                <li>Piggyback where scale already exists</li>
-                <li>Create new markets where none existed</li>
-                <li>Take market share from entrenched players who are too slow to adapt</li>
-            </ul>
-            
-            <p style="font-size: 1.2rem; text-align: center; margin-top: 2rem;"><strong style="color: var(--primary-orange);">Each Kinetic Blume venture doesn't chase disruption—it creates it.</strong></p>
-        </div>
-    </section>
+            <!-- 9. Core Philosophy --><section id="philosophy" class="p-8 rounded-2xl shadow-2xl bg-orange-900/20 border border-orange-700 shadow-glow-orange">
+                <script>document.write(renderSectionHeader('lightbulb', 'Core Philosophy', '9'));</script>
+                
+                <p class="text-3xl md:text-4xl font-extrabold text-white text-center italic mb-8 leading-tight playfair bg-clip-text text-transparent text-gradient-orange">
+                    “AI doesn’t replace experience — it compounds it.”
+                </p>
+                <p class="text-xl md:text-2xl text-gray-200 text-center leading-relaxed max-w-3xl mx-auto">
+                    Kinetic Blume gives experienced operators a new act — one where their judgment meets machine speed.
+                </p>
+                <p class="text-2xl md:text-3xl font-bold text-orange-300 text-center mt-6 leading-relaxed">
+                    We’re not building isolated startups. We’re building a living, learning system of AI-native companies that scale trust, intelligence, and human insight across industries.
+                </p>
+            </section>
 
-    <!-- Structural Advantage -->
-    <section class="fade-in">
-        <div class="container">
-            <div class="section-number">5</div>
-            <h2>Structural Advantage</h2>
-            <p style="font-size: 1.2rem;">The next decade belongs to AI-native builders who own their data and distribution.</p>
-            <p>Kinetic Blume integrates <strong style="color: var(--primary-orange);">Distribution × Data × Design</strong> into one system:</p>
-            
-            <div class="cards-grid">
-                <div class="card">
-                    <h3>Distribution</h3>
-                    <p>India's high-growth markets offer instant scale and untapped digital depth.</p>
-                </div>
-                <div class="card">
-                    <h3>Data</h3>
-                    <p>Regulatory partnerships create exclusive, defensible data flows per industry.</p>
-                </div>
-                <div class="card">
-                    <h3>Design</h3>
-                    <p>Product, design, and engineering merge into one AI-native creative discipline—craft at machine speed.</p>
-                </div>
-            </div>
-            
-            <div class="quote-box">
-                Kinetic Blume isn't building startups.<br>
-                We're building the civilization stack for AI-native industries.
-            </div>
-        </div>
-    </section>
+        </main>
 
-    <!-- Team Section -->
-    <section id="team" class="fade-in">
-        <div class="container">
-            <div class="section-number">6</div>
-            <h2>Team & Culture</h2>
-            
-            <div class="team-grid">
-                <div class="team-member">
-                    <h4>Rohit Chopra</h4>
-                    <p>Silicon Valley entrepreneur bringing AI, product, and venture execution discipline.</p>
-                </div>
-                <div class="team-member">
-                    <h4>Hitesh Goyal</h4>
-                    <p>Established Indian operator with deep networks and multi-sector operating scale.</p>
-                </div>
-            </div>
-            
-            <h3>Talent Model</h3>
-            <ul>
-                <li><strong>No silos:</strong> every builder fuses product × design × engineering.</li>
-                <li><strong>Works at 5–10× velocity</strong> through AI tooling and automation.</li>
-                <li><strong>Lohith exemplifies this ethos</strong>—building Keystone's full stack cross-functionally.</li>
-            </ul>
-        </div>
-    </section>
+        <footer class="mt-20 text-center text-gray-500 text-base border-t border-border-color pt-8">
+            <p>&copy; 2025 Kinetic Blume. All rights reserved.</p>
+            <p class="mt-2">Kinetic Blume — 2025 Edition (Final Revision)</p>
+        </footer>
 
-    <!-- Roadmap Section -->
-    <section id="roadmap" class="fade-in">
-        <div class="container">
-            <div class="section-number">7</div>
-            <h2>Roadmap & Market Scale</h2>
-            
-            <table class="roadmap-table">
-                <thead>
-                    <tr>
-                        <th>Phase</th>
-                        <th>Year</th>
-                        <th>Focus</th>
-                        <th>Market Size & Opportunity</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>I — Keystone</strong></td>
-                        <td>2025</td>
-                        <td>AI-native real-estate platform integrating RERA & registry data.</td>
-                        <td>₹22 lakh crore market; fragmented and opaque; 6.3% annual growth.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>II — Fintech + Pharmaceutical + Healthcare</strong></td>
-                        <td>2026</td>
-                        <td>Launch two parallel ventures leveraging Kinetic's data and trust infrastructure.</td>
-                        <td>Fintech: $44B market, rapid UPI + AI credit growth. Pharma: $55B by 2025. Healthcare: >$372B by 2030.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>III — Regional Replication</strong></td>
-                        <td>2027–2028</td>
-                        <td>Expand into SE Asia & MENA using India's regulatory trust playbook.</td>
-                        <td>Access to emerging markets with shared structural challenges.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>IV — Global Scale</strong></td>
-                        <td>2030</td>
-                        <td>Operate as a multi-industry, data-compounding AI organism.</td>
-                        <td>Portfolio of AI-native companies spanning critical industries worldwide.</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
-
-    <!-- Metrics Section -->
-    <section class="fade-in">
-        <div class="container">
-            <div class="section-number">8</div>
-            <h2>Metrics That Matter</h2>
-            
-            <div class="metrics-grid">
-                <div class="metric-item">
-                    <p><strong>Speed:</strong> Concept → MLP < 10 weeks</p>
-                </div>
-                <div class="metric-item">
-                    <p><strong>Data Advantage:</strong> Proprietary, cross-linked across ventures</p>
-                </div>
-                <div class="metric-item">
-                    <p><strong>Moat Depth:</strong> Regulator + trust partnerships</p>
-                </div>
-                <div class="metric-item">
-                    <p><strong>Stickiness:</strong> High NPS + repeat engagement</p>
-                </div>
-                <div class="metric-item">
-                    <p><strong>Portfolio Scale:</strong> # of ventures × compounding data value</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Philosophy Section -->
-    <section class="fade-in">
-        <div class="container">
-            <div class="section-number">9</div>
-            <h2>Core Philosophy</h2>
-            
-            <div class="quote-box">
-                "AI doesn't replace experience — it compounds it."
-            </div>
-            
-            <p style="font-size: 1.15rem; text-align: center;">Kinetic Blume gives experienced operators a new act — one where their judgment meets machine speed.</p>
-            
-            <div class="highlight-box">
-                <p style="font-size: 1.2rem; text-align: center; margin: 0;">We're not building isolated startups.<br>
-                <strong style="color: var(--primary-orange);">We're building a living, learning system of AI-native companies that scale trust, intelligence, and human insight across industries.</strong></p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <img src="https://page.gensparksite.com/v1/base64_upload/b740c3561bbe7634b2af7145fabd10f0" alt="Kinetic Blume Logo" class="footer-logo">
-            <p style="color: var(--text-gray); margin-top: 1rem;">Building What Comes Next</p>
-            <p style="color: var(--text-gray); font-size: 0.9rem; margin-top: 1rem;">© 2025 Kinetic Blume. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script>
-        // Scroll animation
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.fade-in').forEach(el => {
-            observer.observe(el);
-        });
-
-        // Smooth scroll for navigation
-        document.querySelectorAll('nav a').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
+    </div>
+    
+    <!-- Initialize Lucide icons --><script>
+        lucide.createIcons();
     </script>
 </body>
 </html>
